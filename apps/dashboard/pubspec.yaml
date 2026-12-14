@@ -1,0 +1,17 @@
+name: cryo_dashboard
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  cryo_core:
+    path: ../../packages/cryo_core
+  cryo_design:
+    path: ../../packages/cryo_design
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
