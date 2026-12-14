@@ -1,0 +1,45 @@
+name: Optional native builds
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: android
+            command: flutter build apk --debug
+          - os: ubuntu-latest
+            platform: linux
+            command: flutter build linux
+          - os: windows-latest
+            platform: windows
+            command: flutter build windows
+          - os: macos-latest
+            platform: macos
+            command: flutter build macos
+          - os: macos-latest
+            platform: ios
+            command: flutter build ios --no-codesign
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - if: matrix.platform == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - if: matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev
+      - working-directory: apps/dashboard
+        run: flutter create --no-pub --project-name cryo_dashboard --platforms=${{ matrix.platform }} .
+      - working-directory: apps/dashboard
+        run: flutter pub get
+      - working-directory: apps/dashboard
+        run: ${{ matrix.command }}

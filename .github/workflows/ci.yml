@@ -1,0 +1,55 @@
+name: Lab CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  dart:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [packages/cryo_core, backend, tools/cryo_cli, integrations, benchmarks]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - working-directory: ${{ matrix.package }}
+        run: |
+          dart pub get
+          dart analyze --fatal-infos
+          if [ -d test ]; then dart test; fi
+          if [ -f bin/serialization.dart ]; then dart run bin/serialization.dart; fi
+  flutter:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: packages/cryo_design
+            app: ''
+          - package: apps/dashboard
+            app: cryo_dashboard
+          - package: apps/flame_demo
+            app: cryo_flame_demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - working-directory: ${{ matrix.package }}
+        env:
+          APP_NAME: ${{ matrix.app }}
+        run: |
+          if [ -n "$APP_NAME" ]; then flutter create --no-pub --project-name "$APP_NAME" --platforms=web .; fi
+          flutter pub get
+          flutter analyze
+          flutter test
+          if [ -n "$APP_NAME" ]; then flutter build web; fi
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_docs.py
