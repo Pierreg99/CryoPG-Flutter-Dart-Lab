@@ -1,12 +1,17 @@
 name: Lab CI
 on:
   push:
+    branches: [main]
   pull_request:
+concurrency:
+  group: lab-ci-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   dart:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -16,6 +21,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.44.0'
       - working-directory: ${{ matrix.package }}
         run: |
           dart pub get
@@ -24,6 +30,7 @@ jobs:
           if [ -f bin/serialization.dart ]; then dart run bin/serialization.dart; fi
   flutter:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -39,17 +46,19 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.44.0'
       - working-directory: ${{ matrix.package }}
         env:
           APP_NAME: ${{ matrix.app }}
         run: |
-          if [ -n "$APP_NAME" ]; then flutter create --no-pub --project-name "$APP_NAME" --platforms=web .; fi
           flutter pub get
           flutter analyze
           flutter test
           if [ -n "$APP_NAME" ]; then flutter build web; fi
   docs:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/check_docs.py
+      - run: python3 -m unittest discover -s tools -p 'test_*.py'

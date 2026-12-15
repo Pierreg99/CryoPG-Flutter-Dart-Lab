@@ -1,17 +1,16 @@
 # Quickstart / Schnellstart
-Install Flutter stable and platform tooling; run `flutter doctor`. / Flutter stable und Plattformwerkzeuge installieren; `flutter doctor` ausführen. Dart SDK minimum is 3.4; dependencies may require newer versions. / Mindest-SDK 3.4; Abhängigkeiten können neuer sein.
+Install Flutter 3.44.0 and platform tooling; run `flutter doctor`. / Flutter 3.44.0 und Plattformwerkzeuge installieren; `flutter doctor` ausführen. Dart SDK minimum is 3.4; dependencies may require newer versions. / Mindest-SDK 3.4; Abhängigkeiten können neuer sein.
 
 ## Dashboard / Flame
 From repository root / Vom Repository-Stamm:
 ```sh
 cd apps/dashboard
-flutter create --no-pub --project-name cryo_dashboard --platforms=web .
 flutter pub get
 flutter test
 flutter run -d chrome
 ```
-For Flame, use `apps/flame_demo` and project name `cryo_flame_demo`. / Für Flame entsprechend Pfad und Projektnamen ändern.
-Generate additional hosts with `flutter create --no-pub --platforms=android,ios,linux,macos,windows .` from the app directory. Build only on supported hosts; iOS/macOS need macOS and Xcode; Windows needs Windows and Visual Studio C++ tooling; Linux needs its native build tools. Android needs SDK/JDK. / Native Hosts generieren, nur auf passenden Betriebssystemen bauen. Check generated diffs; signing is not configured. / Generierte Änderungen prüfen; Signierung ist nicht eingerichtet.
+For Flame, use `apps/flame_demo`. Web hosts are checked in. / Für Flame den Pfad `apps/flame_demo` verwenden. Web-Hosts sind eingecheckt.
+From the repository root, generate a missing host with `python tools/scaffold_platform.py apps/dashboard android` (replace android with ios, linux, macos or windows). The script copies only the platform directory and refuses overwrite. / Fehlenden Host vom Repository-Stamm generieren; das Skript kopiert nur den Plattformordner und überschreibt nichts. Build only on supported hosts; iOS/macOS need macOS and Xcode; Windows needs Windows and Visual Studio C++ tooling; Linux needs its native build tools. Android needs SDK/JDK. / Native Hosts generieren, nur auf passenden Betriebssystemen bauen. Check generated diffs; signing is not configured. / Generierte Änderungen prüfen; Signierung ist nicht eingerichtet.
 
 ## Dart
 ```sh
