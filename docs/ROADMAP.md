@@ -25,3 +25,6 @@ All phases have a foundation deliverable or an explicit next gate. No phase is d
 | 20 | Validation / Validierung | Evidence checklist; CI result required |
 
 DE: Noch offen sind vollständige native Gerätevalidierung, persistente Daten, echte Provider-APIs, PWA-Offline-Funktion, umfangreiches Designsystem, zusätzliche Backend-Dienste, Sicherheitsprüfung, gemessene Leistung und Release. CI muss den konkreten Commit bestätigen.
+
+## Wave 02 / Etappe 02
+See [CI recovery evidence](WAVE-02.md). Baseline Dart and docs jobs passed; Flutter failed. Recovery is pending exact-SHA CI. / Dart- und Doku-Jobs bestanden, Flutter fehlgeschlagen. Reparatur wartet auf SHA-genaue CI-Abnahme.

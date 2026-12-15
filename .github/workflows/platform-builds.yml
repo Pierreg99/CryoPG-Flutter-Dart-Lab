@@ -25,11 +25,13 @@ jobs:
             platform: ios
             command: flutter build ios --no-codesign
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.44.0'
       - if: matrix.platform == 'android'
         uses: actions/setup-java@v4
         with:
@@ -37,8 +39,7 @@ jobs:
           java-version: '17'
       - if: matrix.platform == 'linux'
         run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev
-      - working-directory: apps/dashboard
-        run: flutter create --no-pub --project-name cryo_dashboard --platforms=${{ matrix.platform }} .
+      - run: python tools/scaffold_platform.py apps/dashboard ${{ matrix.platform }}
       - working-directory: apps/dashboard
         run: flutter pub get
       - working-directory: apps/dashboard
