@@ -2,6 +2,12 @@
 
 # CryoPG Flutter-Dart-OM
 
+## Documentation Automation V2 / Dokumentationsautomation
+
+[![Recorded CI evidence snapshot](assets/generated/progress.svg)](docs/automation/README.md)
+
+[Automation SDK](docs/automation/README.md) · [Evidence Registry](docs/automation/evidence.json) · [Project Status JSON](docs/automation/project-status.json) · [Dependency DAG](docs/automation/dependencies.md) · [Generated Script Index](docs/automation/script-index.md)
+
 **CRYO ULTRA FUSION · Cryopg.it · Cross-platform engineering**
 
 [![CI](https://github.com/Pierreg99/Flutter-Dart-OM/actions/workflows/ci.yml/badge.svg)](https://github.com/Pierreg99/Flutter-Dart-OM/actions/workflows/ci.yml) ![Dart 3](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-3.50.0-54C5F8?logo=flutter&logoColor=white)

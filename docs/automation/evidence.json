@@ -1,0 +1,122 @@
+{
+  "evidence": [
+    {
+      "commit": "c22a37a9de805d97b8177d392d0f67886114ab88",
+      "failed": 0,
+      "id": "wave02",
+      "label": "Wave 02 main CI",
+      "passed": 9,
+      "state": "REMOTE_VERIFIED",
+      "unit": "jobs",
+      "url": "https://github.com/Pierreg99/Flutter-Dart-OM/actions/runs/49431257308"
+    },
+    {
+      "commit": "f36ad7bb8727d4ebe768b6b7ce980f413350bbb1",
+      "failed": 0,
+      "id": "wave03",
+      "label": "Wave 03 main CI",
+      "passed": 10,
+      "state": "REMOTE_VERIFIED",
+      "unit": "jobs",
+      "url": "https://github.com/Pierreg99/Flutter-Dart-OM/actions/runs/49806567270"
+    },
+    {
+      "commit": "39ee4e0ae911885f9252e9299998aa3e9318d2cd",
+      "failed": 1,
+      "id": "wave04-first",
+      "label": "Wave 04 first PR CI",
+      "passed": 9,
+      "state": "FAILED",
+      "unit": "jobs",
+      "url": "https://github.com/Pierreg99/Flutter-Dart-OM/actions/runs/49869032377"
+    },
+    {
+      "commit": "8b71a348a2a38b65e4ce9f17cdef44e00c54c0e8",
+      "failed": 0,
+      "id": "wave04",
+      "label": "Wave 04 main CI",
+      "passed": 10,
+      "state": "REMOTE_VERIFIED",
+      "unit": "jobs",
+      "url": "https://github.com/Pierreg99/Flutter-Dart-OM/actions/runs/49871070093"
+    },
+    {
+      "commit": "5cc88d124e40dd31ebbb94d78fab5ba98436aa84",
+      "failed": 0,
+      "id": "readme-pr5",
+      "label": "README PR 5 CI",
+      "passed": 10,
+      "state": "REMOTE_VERIFIED",
+      "unit": "jobs",
+      "url": "https://github.com/Pierreg99/Flutter-Dart-OM/actions/runs/49928084492"
+    },
+    {
+      "commit": "6886e1456ed4bdff6f9045043d01633b54f8f325",
+      "failed": null,
+      "id": "main-pending",
+      "label": "README main CI observed pending",
+      "passed": null,
+      "state": "PENDING",
+      "unit": "jobs",
+      "url": "https://github.com/Pierreg99/Flutter-Dart-OM/actions/runs/49928507377"
+    }
+  ],
+  "gates": [
+    {
+      "id": "evidence",
+      "label": "Refresh exact SHA evidence",
+      "requires": []
+    },
+    {
+      "id": "docs",
+      "label": "Generate and verify documentation",
+      "requires": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "pwa",
+      "label": "Full PWA offline E2E",
+      "requires": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "outbox",
+      "label": "Durable browser outbox",
+      "requires": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "sync",
+      "label": "Sync transport and conflict resolution",
+      "requires": [
+        "outbox"
+      ]
+    },
+    {
+      "id": "native",
+      "label": "Native device matrix",
+      "requires": [
+        "evidence"
+      ]
+    },
+    {
+      "id": "release",
+      "label": "Security and release review",
+      "requires": [
+        "docs",
+        "pwa",
+        "sync",
+        "native"
+      ]
+    }
+  ],
+  "phase_counts": null,
+  "phase_total": 20,
+  "primary_evidence": "readme-pr5",
+  "repository": "Pierreg99/Flutter-Dart-OM",
+  "schema_version": 2,
+  "snapshot_commit": "6886e1456ed4bdff6f9045043d01633b54f8f325"
+}
