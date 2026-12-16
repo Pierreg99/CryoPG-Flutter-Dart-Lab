@@ -58,7 +58,7 @@ jobs:
           flutter test
           if [ -n "$APP_NAME" ]; then flutter build web --no-web-resources-cdn; fi
           if [ "$APP_NAME" = "cryo_dashboard" ]; then python3 ../../tools/prepare_pwa.py build/web; fi
-          if [ "$APP_NAME" = "cryo_dashboard" ]; then flutter test --platform chrome browser_test/indexeddb_test.dart; fi
+          if [ "$APP_NAME" = "cryo_dashboard" ]; then flutter test --platform chrome test/web/indexeddb_test.dart; fi
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 20

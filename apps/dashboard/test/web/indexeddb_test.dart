@@ -1,3 +1,6 @@
+@TestOn('browser')
+library;
+
 import 'package:cryo_core/cryo_core.dart';
 import 'package:cryo_dashboard/storage/store_web.dart';
 import 'package:cryo_dashboard/storage/task_store.dart';
