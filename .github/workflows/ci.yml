@@ -15,13 +15,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [packages/cryo_core, backend, tools/cryo_cli, integrations, benchmarks]
+        package: [packages/cryo_core, packages/cryo_sqlite, backend, tools/cryo_cli, integrations, benchmarks]
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: '3.44.0'
+          flutter-version: '3.50.0'
+      - if: matrix.package == 'packages/cryo_sqlite'
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-0
       - working-directory: ${{ matrix.package }}
         run: |
           dart pub get
@@ -46,7 +48,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: '3.44.0'
+          flutter-version: '3.50.0'
       - working-directory: ${{ matrix.package }}
         env:
           APP_NAME: ${{ matrix.app }}
@@ -54,7 +56,8 @@ jobs:
           flutter pub get
           flutter analyze
           flutter test
-          if [ -n "$APP_NAME" ]; then flutter build web; fi
+          if [ -n "$APP_NAME" ]; then flutter build web --no-web-resources-cdn; fi
+          if [ "$APP_NAME" = "cryo_dashboard" ]; then python3 ../../tools/prepare_pwa.py build/web; fi
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 20

@@ -1,6 +1,6 @@
 import 'package:cryo_core/cryo_core.dart';
 import 'package:cryo_design/cryo_design.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const CryoApp());
 

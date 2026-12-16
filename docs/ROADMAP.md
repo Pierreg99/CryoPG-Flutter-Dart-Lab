@@ -28,3 +28,6 @@ DE: Noch offen sind vollständige native Gerätevalidierung, persistente Daten, 
 
 ## Wave 02 / Etappe 02
 See [CI recovery evidence](WAVE-02.md). Baseline Dart and docs jobs passed; Flutter failed. Recovery is pending exact-SHA CI. / Dart- und Doku-Jobs bestanden, Flutter fehlgeschlagen. Reparatur wartet auf SHA-genaue CI-Abnahme.
+
+## Wave 03 / Etappe 03
+Wave 02: 9/9 main-CI jobs passed. Wave 03 adds Material API migration, separate native SQLite sync lab, dashboard PWA build assets and bilingual masterclass. See [Wave 03 evidence](WAVE-03.md). Browser and native device acceptance remain open. / Wave 03 erweitert Material, SQLite, PWA und Masterclass; Browser- und Geräteabnahme bleiben offen.
