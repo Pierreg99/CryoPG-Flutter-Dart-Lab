@@ -10,6 +10,18 @@
 
 [![Storage and sync](assets/storage.svg)](docs/WAVE-04.md)
 
+## ASTRA · Delivery cockpit / Projektzentrale
+
+[![Open ROADMAP: 20 phases / Phasen](assets/cta-roadmap.svg)](docs/ROADMAP.md) [![Open PROGRESS: Evidence / Nachweise](assets/cta-progress.svg)](docs/PROGRESS.md) [![Open PLAN: Next gates / Etappen](assets/cta-plan.svg)](docs/PLAN.md)
+
+[![Open HANDOFF: Engineering transfer](assets/cta-handoff.svg)](docs/HANDOFF.md) [![Open HANDOVER: Runbook / Betrieb](assets/cta-handover.svg)](docs/HANDOVER.md)
+
+[ROADMAP](docs/ROADMAP.md) · [PROGRESS](docs/PROGRESS.md) · [PLAN](docs/PLAN.md) · [HANDOFF](docs/HANDOFF.md) · [HANDOVER](docs/HANDOVER.md)
+
+[![Wave 04 main CI: 10 of 10 jobs passed](assets/delivery-status.svg)](docs/PROGRESS.md)
+
+**Evidence snapshot / Nachweisstand:** main `8b71a34`, [CI 49871070093](https://github.com/Pierreg99/Flutter-Dart-OM/actions/runs/49871070093); 10/10 jobs passed, including SQLite and IndexedDB checks. New documentation CI pending. No phase-completion claim.
+
 **English** · [Deutsch](docs/README.de.md)
 
 A multi-package engineering laboratory for Flutter applications, Dart libraries, CLI tools, local REST services and experimental game development. This foundation is not a production release; runtime and platform claims depend on CI evidence.
