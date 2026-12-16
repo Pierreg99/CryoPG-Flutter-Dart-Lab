@@ -34,3 +34,6 @@ Wave 02: 9/9 main-CI jobs passed. Wave 03 adds Material API migration, separate 
 
 ## Wave 04
 [Dashboard persistence and conflict merge](WAVE-04.md). Native SQLite and browser IndexedDB source implemented; new CI pending. Device synchronization and durable browser outbox remain open.
+
+## Current gate snapshot / Aktueller Stand (2026-12-17)
+Wave 04 main CI 10/10 passed; browser IndexedDB reopening verified, native SQLite dashboard tests passed. This supersedes historical pending statements above, not the remaining device, full PWA offline or sync gates. See [Progress](PROGRESS.md), [Plan](PLAN.md), [Handoff](HANDOFF.md), [Handover](HANDOVER.md).
