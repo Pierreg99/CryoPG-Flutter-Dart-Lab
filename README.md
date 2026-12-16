@@ -8,13 +8,15 @@
 
 [![Quickstart](assets/quickstart.svg)](docs/QUICKSTART.md) [![Architecture](assets/architecture.svg)](docs/ARCHITECTURE.md) [![Labs](assets/labs.svg)](labs/README.md) [![Agents](assets/agents.svg)](agents/README.md) [![Roadmap](assets/roadmap.svg)](docs/ROADMAP.md)
 
+[![Storage and sync](assets/storage.svg)](docs/WAVE-04.md)
+
 **English** · [Deutsch](docs/README.de.md)
 
 A multi-package engineering laboratory for Flutter applications, Dart libraries, CLI tools, local REST services and experimental game development. This foundation is not a production release; runtime and platform claims depend on CI evidence.
 
 | Component | Purpose |
 | --- | --- |
-| [Dashboard](apps/dashboard/) | Material 3, responsive task dashboard, animated progress |
+| [Dashboard](apps/dashboard/) | Material 3, persistent storage adapters, animated progress |
 | [Flame demo](apps/flame_demo/) | Minimal real-time rendering and bouncing sprite |
 | [SQLite sync lab](packages/cryo_sqlite/) | Durable outbox and idempotent local receiver |
 | [Core](packages/cryo_core/) | Typed task model, state, JSON and sync queue |

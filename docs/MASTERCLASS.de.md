@@ -26,3 +26,6 @@ SQLite: Im Ordner `packages/cryo_sqlite` bei Bedarf die native SQLite-Bibliothek
 PWA: In `apps/dashboard` zuerst `flutter build web --no-web-resources-cdn`, dann `python3 ../../tools/prepare_pwa.py build/web` und `python3 -m http.server 8080 --directory build/web`. Localhost öffnen, Service-Worker-Aktivierung prüfen, neu laden, offline schalten und erneut laden. Browserabnahme ist ein eigenes Gate.
 
 Keine Zugangsdaten im Client oder Signaturschlüssel im Repository. Das SQLite-Sync-Lab ist noch nicht mit dem Dashboard verbunden; echte Geräte-Synchronisation und Konfliktauflösung fehlen.
+
+## Wave 04: persistentes Dashboard
+Aufgabe ändern, App schließen und neu öffnen. SQLite bzw. IndexedDB prüfen. Browser-Speichertest und Drei-Wege-Merge-Tests ausführen. Titelkonflikt erzeugen und keine Änderung still überschreiben. Siehe [Wave 04](WAVE-04.md).
