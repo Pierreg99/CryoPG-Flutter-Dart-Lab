@@ -17,3 +17,7 @@ Snapshot: 2026-12-17, main `8b71a348a2a38b65e4ce9f17cdef44e00c54c0e8`. [PR #4](h
 20 phases in the roadmap; no production phase-completion percentage inferred from job counts. Local scope is not a release. / 20 geplante Phasen; CI-Jobs sind keine vollständig abgenommenen Phasen. Keine Produktionsfreigabe.
 
 Refresh the snapshot from exact SHA/job logs before changing claims. / Vor Statusänderungen SHA und Job-Protokolle prüfen.
+
+## Documentation Automation V2
+
+[Evidence Registry](automation/evidence.json) · [Project Status](automation/project-status.json). The generated snapshot records exact-revision receipts; previous evidence remains unchanged. New CI not yet accepted.
