@@ -1,5 +1,5 @@
 # Quickstart / Schnellstart
-Install Flutter 3.44.0 and platform tooling; run `flutter doctor`. / Flutter 3.44.0 und Plattformwerkzeuge installieren; `flutter doctor` ausführen. Dart SDK minimum is 3.4; dependencies may require newer versions. / Mindest-SDK 3.4; Abhängigkeiten können neuer sein.
+Install Flutter 3.50.0 and platform tooling; run `flutter doctor`. / Flutter 3.50.0 und Plattformwerkzeuge installieren; `flutter doctor` ausführen. Dart SDK minimum is 3.4; dependencies may require newer versions. / Mindest-SDK 3.4; Abhängigkeiten können neuer sein.
 
 ## Dashboard / Flame
 From repository root / Vom Repository-Stamm:
@@ -31,3 +31,5 @@ curl http://127.0.0.1:8080/tasks
 ```
 CLI: from `tools/cryo_cli`, run `dart pub get`, then `dart run bin/cryo.dart`. Optional JSON file argument. / Optional eine JSON-Datei angeben.
 For dependency-aware tests run commands from each package. / Tests im jeweiligen Paketordner ausführen.
+
+For the SQLite and PWA labs see [Masterclass EN](MASTERCLASS.en.md) / [Masterclass DE](MASTERCLASS.de.md).

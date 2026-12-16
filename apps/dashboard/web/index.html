@@ -5,9 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CryoPG Engineering Lab — local engineering demonstration">
+  <meta name="theme-color" content="#102b42">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>CryoPG Engineering Lab</title>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('cryo-sw.js').catch(console.error);
+      });
+    }
+  </script>
 </body>
 </html>

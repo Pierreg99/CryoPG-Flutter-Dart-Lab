@@ -1,0 +1,11 @@
+name: cryo_sqlite
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  cryo_core:
+    path: ../cryo_core
+  sqlite3: 2.9.4
+dev_dependencies:
+  test: ^1.25.0
