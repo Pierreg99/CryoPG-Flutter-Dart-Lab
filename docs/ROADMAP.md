@@ -31,3 +31,6 @@ See [CI recovery evidence](WAVE-02.md). Baseline Dart and docs jobs passed; Flut
 
 ## Wave 03 / Etappe 03
 Wave 02: 9/9 main-CI jobs passed. Wave 03 adds Material API migration, separate native SQLite sync lab, dashboard PWA build assets and bilingual masterclass. See [Wave 03 evidence](WAVE-03.md). Browser and native device acceptance remain open. / Wave 03 erweitert Material, SQLite, PWA und Masterclass; Browser- und Geräteabnahme bleiben offen.
+
+## Wave 04
+[Dashboard persistence and conflict merge](WAVE-04.md). Native SQLite and browser IndexedDB source implemented; new CI pending. Device synchronization and durable browser outbox remain open.

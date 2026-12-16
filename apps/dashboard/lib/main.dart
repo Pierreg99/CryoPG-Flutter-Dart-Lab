@@ -2,17 +2,70 @@ import 'package:cryo_core/cryo_core.dart';
 import 'package:cryo_design/cryo_design.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(const CryoApp());
+import 'storage/open_store.dart';
+import 'storage/task_store.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DashboardStore? store;
+  try {
+    store = await openDashboardStore();
+    final initial = restoreBoard(await store.load());
+    runApp(CryoApp(store: store, initial: initial));
+  } catch (_) {
+    store?.close();
+    runApp(MaterialApp(
+      theme: CryoTheme.dark(),
+      home: const Scaffold(body: Center(
+        child: Text('Persistent storage unavailable. Restart after checking storage permissions.'),
+      )),
+    ));
+  }
+}
 
 class CryoApp extends StatefulWidget {
-  const CryoApp({super.key});
+  const CryoApp({super.key, this.store, this.initial});
+  final DashboardStore? store;
+  final TaskBoard? initial;
   @override
   State<CryoApp> createState() => _CryoAppState();
 }
 
 class _CryoAppState extends State<CryoApp> {
-  final TaskBoard board = sampleBoard();
+  late final TaskBoard board = widget.initial ?? sampleBoard();
   bool dark = true;
+  bool saving = false;
+  String? storageError;
+  bool _disposed = false;
+
+  Future<void> _toggle(LabTask task) async {
+    if (saving) return;
+    final store = widget.store;
+    if (store == null) {
+      setState(() => board.toggle(task.id));
+      return;
+    }
+    setState(() { saving = true; storageError = null; });
+    try {
+      await store.put(task.toggle());
+      if (mounted) setState(() => board.toggle(task.id));
+    } catch (_) {
+      if (mounted) setState(() => storageError = 'Save failed; task unchanged. Retry.');
+    } finally {
+      if (_disposed) {
+        store.close();
+      } else if (mounted) {
+        setState(() => saving = false);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    if (!saving) widget.store?.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -67,10 +120,13 @@ class _CryoAppState extends State<CryoApp> {
                   key: ValueKey(task.id),
                   title: Text(task.title),
                   value: task.done,
-                  onChanged: (_) => setState(() => board.toggle(task.id)),
+                  onChanged: saving ? null : (_) => _toggle(task),
                 )),
                 const SizedBox(height: 12),
-                const Text('Local demo · no network or credentials required'),
+                Text(widget.store == null ? 'In-memory test mode' : 'Local storage: ${widget.store!.label}'),
+                if (saving) const Text('Saving…'),
+                if (storageError != null) Text(storageError!),
+                const Text('Local only · no network or credentials required'),
               ],
             ),
           ),

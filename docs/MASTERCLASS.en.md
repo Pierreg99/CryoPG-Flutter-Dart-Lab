@@ -26,3 +26,6 @@ SQLite lab: from `packages/cryo_sqlite`, install the native SQLite shared librar
 Dashboard PWA: from `apps/dashboard`, run `flutter build web --no-web-resources-cdn`, then `python3 ../../tools/prepare_pwa.py build/web` and `python3 -m http.server 8080 --directory build/web`. Open localhost, inspect service worker activation, reload, go offline and reload again. Browser verification remains a separate acceptance gate.
 
 Do not put credentials in the client or commit signing keys. The SQLite synchronization lab is separate from dashboard state; actual multi-device transport and conflict resolution are not implemented.
+
+## Wave 04: persistent dashboard
+Open the dashboard, change a task, close and reopen. Inspect SQLite or IndexedDB. Execute the browser storage test and three-way merge tests. Deliberately produce a title conflict; do not overwrite either edit. See [Wave 04](WAVE-04.md).
